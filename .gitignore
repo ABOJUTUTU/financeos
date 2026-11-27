@@ -1,0 +1,26 @@
+.vercel/
+.env
+.env.*
+!.env.example
+
+.env*
+
+node_modules/
+
+# Local credentials, generated state and dependencies
+.env
+.env.*
+!.env.example
+.dev.vars*
+node_modules/
+.next/
+.vercel/
+.openai/
+.qa*/
+.wrangler/
+.vinext/
+.sites-runtime/
+release/
+outputs/
+*.log
+*.tsbuildinfo

@@ -1,0 +1,2 @@
+import fs from 'node:fs';
+for(const name of fs.readdirSync('dist').filter(n=>n.endsWith('.html'))){let html=fs.readFileSync('dist/'+name,'utf8');if(!html.includes('href="/favicon.svg"'))html=html.replace('</head>','<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" href="/favicon.ico"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="theme-color" content="#0b5c43"></head>');fs.writeFileSync('dist/'+name,html)}

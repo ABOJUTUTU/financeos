@@ -1,0 +1,3 @@
+import {loadClerk,appearance} from './clerk-client.js';
+const box=document.querySelector('#clerk-auth'),status=document.querySelector('#auth-status');
+try{const clerk=await loadClerk();if(clerk.user){location.replace('workspace.html')}else{box.replaceChildren();const signup=document.body.dataset.authMode==='signup';const props={appearance,routing:'hash',signInUrl:'/login.html',signUpUrl:'/signup.html',forceRedirectUrl:'/workspace.html',fallbackRedirectUrl:'/workspace.html'};if(signup)clerk.mountSignUp(box,props);else clerk.mountSignIn(box,props)}}catch(error){box.replaceChildren();status.hidden=false;status.textContent=error.message||'We could not load sign-in. Please reload the page.'}
